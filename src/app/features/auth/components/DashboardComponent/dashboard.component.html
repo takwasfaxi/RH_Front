@@ -1,0 +1,51 @@
+<div class="dashboard-container">
+
+  <mat-card class="dashboard-card">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+
+      <div class="avatar">
+        {{ user?.name?.charAt(0) || 'U' }}
+      </div>
+
+      <div class="user-info">
+        <h1>Bonjour {{ user?.name || 'Utilisateur' }}</h1>
+
+        <mat-chip color="primary" selected>
+          {{ user?.role || 'Employé' }}
+        </mat-chip>
+      </div>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="dashboard-content">
+
+      <div class="welcome-box">
+        <h2>Bienvenue sur RH Flow</h2>
+
+        <p>
+          Gérez vos congés, demandes et informations RH
+          depuis votre espace personnel.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="dashboard-actions">
+
+      <button mat-raised-button color="primary">
+        Tableau de bord
+      </button>
+
+      <button mat-stroked-button color="warn" (click)="logout()">
+        Se déconnecter
+      </button>
+
+    </div>
+
+  </mat-card>
+
+</div>

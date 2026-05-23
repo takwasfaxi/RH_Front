@@ -1,0 +1,71 @@
+<div class="login-container">
+
+  <mat-card class="login-card">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>RH Flow</h1>
+      <p>Connexion à votre espace</p>
+    </div>
+
+    <!-- ERROR API -->
+    <mat-card class="error-card" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </mat-card>
+
+    <!-- FORM -->
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+
+      <!-- EMAIL -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" />
+        <mat-error *ngIf="form.get('email')?.hasError('required')">
+          Email requis
+        </mat-error>
+        <mat-error *ngIf="form.get('email')?.hasError('email')">
+          Email invalide
+        </mat-error>
+      </mat-form-field>
+
+      <!-- PASSWORD -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput type="password" formControlName="password" />
+        <mat-error *ngIf="form.get('password')?.hasError('required')">
+          Mot de passe requis
+        </mat-error>
+        <mat-error *ngIf="form.get('password')?.hasError('minlength')">
+          Minimum 6 caractères
+        </mat-error>
+      </mat-form-field>
+
+      <!-- BUTTON -->
+      <button mat-raised-button color="primary" class="login-btn" [disabled]="loading">
+
+        <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+
+        <span *ngIf="!loading">Se connecter</span>
+
+      </button>
+
+    </form>
+
+    <!-- LINKS -->
+    <div class="links">
+      <a routerLink="/auth/forgot-password">Mot de passe oublié ?</a>
+    </div>
+
+    <div class="register-link">
+
+  <span>Pas encore de compte ?</span>
+
+  <a routerLink="/auth/register">
+    S'inscrire
+  </a>
+
+</div>
+
+  </mat-card>
+
+</div>

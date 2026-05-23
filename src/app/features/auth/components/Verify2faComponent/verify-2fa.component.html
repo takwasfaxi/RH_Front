@@ -1,0 +1,56 @@
+<div class="verify-container">
+
+  <mat-card class="verify-card">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>Vérification</h1>
+      <p>Un code à 6 chiffres a été envoyé à votre email</p>
+    </div>
+
+    <!-- ERROR -->
+    <div class="error-box" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <!-- FORM -->
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+
+      <!-- CODE INPUT -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Code 2FA</mat-label>
+        <input
+          matInput
+          maxlength="6"
+          formControlName="code"
+          placeholder="123456"
+        />
+
+        <mat-error *ngIf="form.get('code')?.hasError('required')">
+          Code requis
+        </mat-error>
+
+        <mat-error *ngIf="form.get('code')?.hasError('pattern')">
+          6 chiffres requis
+        </mat-error>
+      </mat-form-field>
+
+      <!-- BUTTON -->
+      <button mat-raised-button color="primary" class="verify-btn" [disabled]="loading">
+
+        <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+
+        <span *ngIf="!loading">Vérifier</span>
+
+      </button>
+
+    </form>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <a routerLink="/auth/login">Retour à la connexion</a>
+    </div>
+
+  </mat-card>
+
+</div>

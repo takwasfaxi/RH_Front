@@ -1,0 +1,66 @@
+<div class="register-container">
+
+  <mat-card class="register-card">
+
+    <h2>Créer un compte</h2>
+
+    <!-- ERROR -->
+    <div class="error-box" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <!-- NAME -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nom</mat-label>
+        <input matInput formControlName="name">
+      </mat-form-field>
+
+      <!-- EMAIL -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email">
+      </mat-form-field>
+
+      <!-- ROLE -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Rôle</mat-label>
+        <mat-select formControlName="role">
+          <mat-option value="admin">Admin</mat-option>
+          <mat-option value="rh">RH</mat-option>
+          <mat-option value="employe">Employé</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- PASSWORD -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput type="password" formControlName="password">
+      </mat-form-field>
+
+      <!-- CONFIRM -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Confirmation</mat-label>
+        <input matInput type="password" formControlName="password_confirmation">
+      </mat-form-field>
+
+      <!-- ERROR MATCH -->
+      <div class="error-box" *ngIf="form.errors?.['passwordMismatch']">
+        Les mots de passe ne correspondent pas
+      </div>
+
+      <!-- BUTTON -->
+      <button mat-raised-button color="primary" class="btn" [disabled]="loading">
+        {{ loading ? 'Chargement...' : "S'inscrire" }}
+      </button>
+
+    </form>
+
+    <div class="footer">
+      <a routerLink="/auth/login">Retour à la connexion</a>
+    </div>
+
+  </mat-card>
+
+</div>
